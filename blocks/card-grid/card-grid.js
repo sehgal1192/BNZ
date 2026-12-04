@@ -34,8 +34,23 @@ export default function decorate(block) {
       }
     });
 
+    const title = item.querySelector('h2, h3');
+    const authoredLink = item.querySelector('a[href]');
+
+    if (authoredLink) {
+      const overlay = document.createElement('a');
+      overlay.className = 'card-grid-card-link';
+      overlay.href = authoredLink.href;
+      overlay.title = authoredLink.title || title?.textContent.trim() || '';
+      overlay.setAttribute('aria-label', title?.textContent.trim() || authoredLink.textContent.trim());
+      item.append(overlay);
+      item.classList.add('card-grid-clickable');
+    }
+
     item.querySelectorAll('a').forEach((link) => {
-      if (!link.closest('strong') && !link.closest('em')) link.classList.add('card-grid-link');
+      if (!link.closest('strong') && !link.closest('em') && !link.classList.contains('card-grid-card-link')) {
+        link.classList.add('card-grid-link');
+      }
     });
     list.append(item);
   });
