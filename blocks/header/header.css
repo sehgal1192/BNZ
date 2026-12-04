@@ -1,11 +1,11 @@
 /* header and nav layout */
 header {
-  height: 64px;
+  height: 89px;
 }
 
 @media (width >= 900px) {
   header {
-    height: 114px;
+    height: 133px;
   }
 }
 
@@ -299,7 +299,7 @@ header nav .nav-tools {
 
 @media (width >= 900px) {
   header {
-    height: 114px;
+    height: 133px;
   }
 
   header .nav-wrapper {
@@ -311,15 +311,16 @@ header nav .nav-tools {
     display: grid;
     grid-template:
       'audience audience audience' 53px
-      'brand sections tools' 61px / 180px minmax(0, 1fr) 64px;
-    max-width: 1200px;
-    height: 114px;
-    padding: 0 24px;
-    gap: 0 24px;
+      'brand sections tools' 80px / 128px minmax(0, 1fr) 64px;
+    max-width: 1176px;
+    height: 133px;
+    padding: 0;
+    gap: 0 28px;
   }
 
   header nav .nav-sections {
     grid-area: sections;
+    transform: translateX(-156px);
     color: var(--bnz-navy);
     height: 80px;
     display: flex;
@@ -343,8 +344,8 @@ header nav .nav-tools {
   }
 
   header nav .nav-audience .default-content-wrapper {
-    max-width: 1152px;
-    width: 100%;
+    max-width: none;
+    width: calc(100% - 36px);
     margin: 0 auto;
   }
 
