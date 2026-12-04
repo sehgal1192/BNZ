@@ -11,13 +11,17 @@
  */
 
 :root {
-  /* colors */
+  /* BNZ-inspired colors */
   --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  --light-color: #f2f5f7;
+  --dark-color: #002f6b;
+  --text-color: #002f6b;
+  --link-color: #005eb8;
+  --link-hover-color: #003d7a;
+  --bnz-navy: #002f6b;
+  --bnz-blue: #005eb8;
+  --bnz-pale-blue: #eaf2f8;
+  --bnz-border: #dbe3ea;
 
   /* fonts */
   --body-font-family: roboto, roboto-fallback, sans-serif;

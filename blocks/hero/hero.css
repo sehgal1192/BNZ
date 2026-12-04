@@ -5,33 +5,84 @@
 
 .hero {
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  display: grid;
+  min-height: 420px;
+  overflow: hidden;
+  background: #002f6b;
+  color: white;
 }
 
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
-}
-
-.hero picture {
+.hero .hero-media {
   position: absolute;
-  z-index: -1;
   inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
 }
 
-.hero img {
-  object-fit: cover;
+.hero .hero-media picture,
+.hero .hero-media img {
+  display: block;
   width: 100%;
   height: 100%;
 }
 
-@media (width >= 900px) {
+.hero .hero-media img {
+  object-fit: cover;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(0 47 107 / 92%) 0%, rgb(0 47 107 / 55%) 48%, rgb(0 47 107 / 5%) 100%);
+}
+
+.hero > div:not(.hero-media) {
+  position: relative;
+  z-index: 1;
+  width: min(1200px, calc(100% - 48px));
+  margin: auto;
+  padding: 56px 0;
+}
+
+.hero .hero-title {
+  max-width: 620px;
+  margin: 0 0 16px;
+  color: white;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.02;
+}
+
+.hero > div:not(.hero-media) p:not(.button-wrapper) {
+  max-width: 540px;
+  font-size: 20px;
+}
+
+.hero a.button.primary {
+  border-color: white;
+  background: white;
+  color: #002f6b;
+}
+
+.hero a.button.secondary {
+  border-color: white;
+  color: white;
+}
+
+@media (width < 900px) {
   .hero {
-    padding: 40px 32px;
+    min-height: 480px;
+    align-items: end;
+  }
+
+  .hero::after {
+    background: linear-gradient(180deg, rgb(0 47 107 / 5%) 20%, rgb(0 47 107 / 96%) 100%);
+  }
+
+  .hero > div:not(.hero-media) {
+    width: calc(100% - 32px);
+    padding: 48px 0 32px;
+  }
+
+  .hero .hero-title {
+    font-size: 38px;
   }
 }

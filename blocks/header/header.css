@@ -1,6 +1,12 @@
 /* header and nav layout */
+header {
+  height: 96px;
+}
+
 header .nav-wrapper {
-  background-color: var(--background-color);
+  background-color: var(--bnz-navy);
+  color: white;
+  box-shadow: 0 2px 8px rgb(0 47 107 / 16%);
   width: 100%;
   z-index: 2;
   position: fixed;

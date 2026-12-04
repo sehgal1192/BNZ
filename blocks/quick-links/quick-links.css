@@ -1,0 +1,44 @@
+.quick-links-container {
+  background: #f2f5f7;
+}
+
+.quick-links-container .quick-links-wrapper {
+  max-width: 1200px;
+}
+
+.quick-links > ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quick-links .quick-link-item {
+  border-radius: 3px;
+  background: white;
+}
+
+.quick-links .quick-link {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 16px 20px;
+  color: #002f6b;
+  font-weight: 700;
+}
+
+.quick-links .quick-link::after {
+  content: '→';
+  margin-left: auto;
+  color: #005eb8;
+  font-size: 24px;
+}
+
+@media (width < 900px) {
+  .quick-links > ul {
+    grid-template-columns: 1fr;
+  }
+}
