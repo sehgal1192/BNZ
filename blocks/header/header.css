@@ -1,6 +1,12 @@
 /* header and nav layout */
 header {
-  height: 96px;
+  height: 64px;
+}
+
+@media (width >= 900px) {
+  header {
+    height: 114px;
+  }
 }
 
 header .nav-wrapper {
@@ -287,11 +293,11 @@ header nav .nav-tools {
 
 @media (width >= 900px) {
   header {
-    height: 133px;
+    height: 114px;
   }
 
   header .nav-wrapper {
-    background: transparent;
+    background: white;
     box-shadow: none;
   }
 
@@ -299,11 +305,23 @@ header nav .nav-tools {
     display: grid;
     grid-template:
       'audience audience audience' 53px
-      'brand sections tools' 80px / 180px minmax(0, 1fr) 64px;
+      'brand sections tools' 61px / 180px minmax(0, 1fr) 64px;
     max-width: 1200px;
-    height: 133px;
+    height: 114px;
     padding: 0 24px;
     gap: 0 24px;
+  }
+
+  header nav .nav-sections {
+    grid-area: sections;
+    color: var(--bnz-navy);
+    height: 80px;
+    display: flex;
+    align-items: center;
+  }
+
+  header nav .nav-sections ul {
+    gap: 28px;
   }
 
   header nav .nav-audience {
@@ -319,7 +337,7 @@ header nav .nav-tools {
   }
 
   header nav .nav-audience .default-content-wrapper {
-    max-width: 1200px;
+    max-width: 1152px;
     width: 100%;
     margin: 0 auto;
   }
@@ -340,12 +358,23 @@ header nav .nav-tools {
     text-decoration: none;
   }
 
-  header nav .nav-audience a:first-child {
-    color: #001126;
+  header nav .nav-audience a:hover,
+  header nav .nav-audience a:focus-visible {
+    color: white;
   }
 
   header nav .nav-audience li:first-child a {
     border-radius: 4px 4px 0 0;
+    background: white;
+    color: #001126;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li > ul {
+    background: white;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li > ul::before {
+    border-bottom-color: white;
   }
 
   header nav .nav-brand {
@@ -363,29 +392,6 @@ header nav .nav-tools {
     width: 128px;
     max-height: 64px;
     object-fit: contain;
-  }
-
-  header nav .nav-sections {
-    grid-area: sections;
-    height: 80px;
-    display: flex;
-    align-items: center;
-  }
-
-  header nav .nav-sections ul {
-    gap: 28px;
-  }
-
-  header nav .nav-sections ul > li {
-    color: var(--bnz-navy);
-  }
-
-  header nav .nav-sections .default-content-wrapper > ul > li > ul {
-    background: white;
-  }
-
-  header nav .nav-sections .default-content-wrapper > ul > li > ul::before {
-    border-bottom-color: white;
   }
 
   header nav .nav-tools {
