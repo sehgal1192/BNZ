@@ -45,6 +45,11 @@ export default function decorate(block) {
       overlay.setAttribute('aria-label', title?.textContent.trim() || authoredLink.textContent.trim());
       item.append(overlay);
       item.classList.add('card-grid-clickable');
+
+      // The link is retained only as the card URL; do not render its label text.
+      const linkContainer = authoredLink.closest('p, strong, em');
+      if (linkContainer) linkContainer.remove();
+      else authoredLink.remove();
     }
 
     item.querySelectorAll('a').forEach((link) => {
