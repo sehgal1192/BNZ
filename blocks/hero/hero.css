@@ -1,12 +1,15 @@
+.hero-container,
 .hero-container .hero-wrapper {
+  width: 100%;
   max-width: unset;
+  margin: 0;
   padding: 0;
 }
 
 .hero {
   position: relative;
   display: grid;
-  min-height: 420px;
+  min-height: 520px;
   overflow: hidden;
   background: #002f6b;
   color: white;
@@ -14,7 +17,13 @@
 
 .hero .hero-media {
   position: absolute;
-  inset: 0;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  min-width: 100%;
+  transform: translateX(-50%);
 }
 
 .hero .hero-media picture,
@@ -35,9 +44,10 @@
   background: linear-gradient(90deg, rgb(0 47 107 / 92%) 0%, rgb(0 47 107 / 55%) 48%, rgb(0 47 107 / 5%) 100%);
 }
 
-.hero > div:not(.hero-media) {
+.hero .hero-content {
   position: relative;
   z-index: 1;
+  box-sizing: border-box;
   width: min(1200px, calc(100% - 48px));
   margin: auto;
   padding: 56px 0;
@@ -51,7 +61,15 @@
   line-height: 1.02;
 }
 
-.hero > div:not(.hero-media) p:not(.button-wrapper) {
+.hero h4 {
+  margin: 12px 0 0;
+}
+
+.hero h4 a.button {
+  color: white;
+}
+
+.hero .hero-content p:not(.button-wrapper) {
   max-width: 540px;
   font-size: 20px;
 }
@@ -77,7 +95,7 @@
     background: linear-gradient(180deg, rgb(0 47 107 / 5%) 20%, rgb(0 47 107 / 96%) 100%);
   }
 
-  .hero > div:not(.hero-media) {
+  .hero .hero-content {
     width: calc(100% - 32px);
     padding: 48px 0 32px;
   }

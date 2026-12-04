@@ -24,6 +24,13 @@ export default function decorate(block) {
     picture.closest('div')?.classList.add('hero-media');
   }
 
+  block.querySelectorAll(':scope > div > div').forEach((column) => {
+    if (!column.classList.contains('hero-media')
+      && column.querySelector('h1, h2, h3, h4, a')) {
+      column.classList.add('hero-content');
+    }
+  });
+
   const heading = block.querySelector('h1, h2');
   if (heading) heading.classList.add('hero-title');
 

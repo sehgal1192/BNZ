@@ -102,14 +102,39 @@ export default async function decorate(block) {
   nav.id = 'nav';
   while (fragment.firstElementChild) nav.append(fragment.firstElementChild);
 
-  const classes = ['brand', 'sections', 'tools'];
-  classes.forEach((c, i) => {
-    const section = nav.children[i];
-    if (section) section.classList.add(`nav-${c}`);
-  });
+  const navChildren = [...nav.children];
+  if (navChildren[0]) {
+    navChildren[0].classList.add('nav-audience');
+    const audienceList = navChildren[0].querySelector('ul');
+    if (audienceList) {
+      const personal = document.createElement('li');
+      personal.innerHTML = '<a href="/" aria-current="page">Personal</a>';
+      audienceList.prepend(personal);
+    }
+  }
+  if (navChildren[1]) {
+    navChildren[1].classList.add('nav-sections');
+
+    const sectionWrapper = navChildren[1].querySelector(':scope > .default-content-wrapper');
+    if (sectionWrapper) {
+      const brandPicture = sectionWrapper.querySelector(':scope > p');
+      const brand = document.createElement('div');
+      brand.className = 'nav-brand';
+      if (brandPicture) brand.append(brandPicture);
+      nav.insertBefore(brand, navChildren[1]);
+
+      sectionWrapper.querySelectorAll(':scope > p').forEach((element) => {
+        if (!element.querySelector('.icon-search')) return;
+        const tools = document.createElement('div');
+        tools.className = 'nav-tools';
+        tools.append(element);
+        nav.append(tools);
+      });
+    }
+  }
 
   const navBrand = nav.querySelector('.nav-brand');
-  const brandLink = navBrand.querySelector('.button');
+  const brandLink = navBrand?.querySelector('.button');
   if (brandLink) {
     brandLink.className = '';
     brandLink.closest('.button-container').className = '';
