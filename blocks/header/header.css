@@ -173,6 +173,33 @@ header nav .nav-brand img {
   height: auto;
 }
 
+@media (width < 900px) {
+  header .nav-wrapper {
+    height: 89px;
+  }
+
+  header nav {
+    height: 89px;
+  }
+
+  header nav .nav-brand {
+    position: absolute;
+    left: 72px;
+    width: 62px;
+    height: 32px;
+  }
+
+  header nav .nav-brand p,
+  header nav .nav-brand img {
+    width: 62px;
+    height: 32px;
+  }
+
+  header nav .nav-brand img {
+    object-fit: contain;
+  }
+}
+
 /* sections */
 header nav .nav-sections {
   grid-area: sections;
@@ -256,30 +283,30 @@ header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li > button[aria-expanded='true'] + ul {
-    display: block;
-    position: absolute;
-    left: -24px;
-    width: 200px;
-    top: 150%;
-    padding: 16px;
-    background-color: var(--light-color);
+    display: grid;
+    grid-template-columns: 272px 1fr;
+    position: fixed;
+    top: 133px;
+    left: 0;
+    width: 100vw;
+    min-height: 583px;
+    box-sizing: border-box;
+    padding: 36px max(16px, calc((100vw - 1408px) / 2));
+    background: rgb(247 250 251);
+    color: var(--bnz-navy);
     white-space: initial;
+    box-shadow: 0 12px 24px rgb(0 17 38 / 18%);
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li > ul::before {
-    content: '';
-    position: absolute;
-    top: -8px;
-    left: 16px;
-    width: 0;
-    height: 0;
-    border-left: 8px solid transparent;
-    border-right: 8px solid transparent;
-    border-bottom: 8px solid var(--light-color);
+    content: none;
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li > ul > li {
-    padding: 8px 0;
+    width: 272px;
+    box-sizing: border-box;
+    padding: 12px 24px 12px 0;
+    color: var(--bnz-navy);
   }
 }
 
@@ -294,7 +321,7 @@ header nav .nav-tools {
   }
 
   header .nav-wrapper {
-    background: white;
+    background: #001126;
     box-shadow: none;
   }
 
@@ -302,17 +329,16 @@ header nav .nav-tools {
     display: grid;
     grid-template:
       'audience audience audience' 53px
-      'brand sections tools' 80px / 128px minmax(0, 1fr) 64px;
-    max-width: 1176px;
+      'brand sections tools' 80px / 62px minmax(0, 1fr) 64px;
+    max-width: 1360px;
     height: 133px;
     padding: 0;
-    gap: 0 28px;
+    gap: 0 30px;
   }
 
   header nav .nav-sections {
     grid-area: sections;
-    transform: translateX(-156px);
-    color: var(--bnz-navy);
+    color: #e5e7ea;
     height: 80px;
     display: flex;
     align-items: center;
@@ -336,7 +362,7 @@ header nav .nav-tools {
 
   header nav .nav-audience .default-content-wrapper {
     max-width: none;
-    width: calc(100% - 36px);
+    width: calc(100% - 80px);
     margin: 0 auto;
   }
 
@@ -366,32 +392,33 @@ header nav .nav-tools {
 
   header nav .nav-audience li:first-child a {
     border-radius: 4px 4px 0 0;
-    background: white;
-    color: #001126;
+    background: rgb(210 109 136 / 31%);
+    color: white;
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li > ul {
-    background: white;
+    background: #001126;
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li > ul::before {
-    border-bottom-color: white;
+    border-bottom-color: #001126;
   }
 
   header nav .nav-brand {
     grid-area: brand;
-    height: 80px;
+    width: 62px;
+    height: 32px;
     display: flex;
     align-items: center;
   }
 
   header nav .nav-brand p {
-    width: 128px;
+    width: 62px;
   }
 
   header nav .nav-brand img {
-    width: 128px;
-    max-height: 64px;
+    width: 62px;
+    height: 32px;
     object-fit: contain;
   }
 
