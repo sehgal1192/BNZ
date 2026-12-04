@@ -9,7 +9,7 @@
 .hero {
   position: relative;
   display: grid;
-  min-height: 520px;
+  min-height: 440px;
   overflow: hidden;
   background: #002f6b;
   color: white;
@@ -35,6 +35,7 @@
 
 .hero .hero-media img {
   object-fit: cover;
+  object-position: 50% 50%;
 }
 
 .hero::after {
