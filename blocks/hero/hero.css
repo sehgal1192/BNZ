@@ -79,7 +79,8 @@
   font-weight: 400;
   line-height: 30px;
   text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 2px;
+  text-decoration-color: #ffd100;
   text-underline-offset: 5px;
 }
 
@@ -100,6 +101,12 @@
   border: 0;
   background: transparent;
   color: white;
+}
+
+@media (width >= 900px) {
+  .hero .hero-content {
+    transform: translateY(24px);
+  }
 }
 
 @media (width < 900px) {

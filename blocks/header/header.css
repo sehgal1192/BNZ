@@ -65,6 +65,12 @@ header nav .nav-audience {
   display: none;
 }
 
+header nav .nav-audience ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 header nav a:any-link {
   color: currentcolor;
 }
@@ -345,6 +351,9 @@ header nav .nav-tools {
   header nav .nav-audience ul {
     display: flex;
     gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   header nav .nav-audience li {
