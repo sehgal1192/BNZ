@@ -146,11 +146,44 @@ function decorateButtons(main) {
  * Decorates the main element.
  * @param {Element} main The main element
  */
+/** Applies authored metadata before the metadata tables become blocks. */
+function decorateAuthoredMetadata(main) {
+  main.querySelectorAll('.block-metadata').forEach((metadata) => {
+    const metadataWrapper = metadata.parentElement;
+    const previousWrapper = metadataWrapper?.previousElementSibling;
+    const target = previousWrapper?.querySelector(':scope > .columns, :scope > .card-grid, :scope > .promo, :scope > .hero')
+      || previousWrapper?.firstElementChild;
+
+    [...metadata.children].forEach((row) => {
+      const key = row.children[0]?.textContent.trim().toLowerCase();
+      const value = row.children[1]?.textContent.trim();
+      if (key === 'style' && value && target) {
+        value.split(/\s+/).forEach((style) => target.classList.add(style));
+      }
+    });
+
+    metadataWrapper?.remove();
+  });
+
+  main.querySelectorAll('.section-metadata').forEach((metadata) => {
+    const section = metadata.closest('.section');
+    [...metadata.children].forEach((row) => {
+      const key = row.children[0]?.textContent.trim().toLowerCase();
+      const value = row.children[1]?.textContent.trim();
+      if (key === 'style' && value && section) {
+        value.split(/\s+/).forEach((style) => section.classList.add(style));
+      }
+    });
+    metadata.parentElement?.remove();
+  });
+}
+
 // eslint-disable-next-line import/prefer-default-export
 export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  decorateAuthoredMetadata(main);
   decorateBlocks(main);
   decorateButtons(main);
 }
