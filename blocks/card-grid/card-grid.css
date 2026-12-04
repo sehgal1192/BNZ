@@ -10,45 +10,67 @@
 
 .card-grid > ul {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .card-grid > ul > li {
-  overflow: hidden;
-  border: 1px solid #dbe3ea;
-  border-radius: 2px;
-  background: white;
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .card-grid .card-grid-image,
 .card-grid .card-grid-image picture,
 .card-grid .card-grid-image img {
   display: block;
-  width: 100%;
+  width: 100px;
 }
 
 .card-grid .card-grid-image img {
-  aspect-ratio: 16 / 10;
+  width: 100px;
+  height: 100px;
+  aspect-ratio: 1;
+  border-radius: 50%;
   object-fit: cover;
 }
 
 .card-grid .card-grid-content {
-  padding: 24px;
+  min-width: 0;
+  padding: 0;
   color: #002f6b;
 }
 
 .card-grid .card-grid-content h2,
 .card-grid .card-grid-content h3 {
+  margin: 0;
   color: #002f6b;
+}
+
+.card-grid .card-grid-content h2 {
+  font-size: 32px;
+  line-height: 1.15;
+}
+
+.card-grid .card-grid-content h3 {
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 .card-grid .card-grid-link {
   display: inline-block;
-  margin-top: 12px;
+  margin-top: 8px;
   color: #005eb8;
   font-weight: 700;
   text-decoration: underline;
@@ -58,5 +80,10 @@
 @media (width < 900px) {
   .card-grid > ul {
     grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .card-grid > ul > li {
+    grid-template-columns: 100px minmax(0, 1fr);
   }
 }
