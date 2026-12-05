@@ -21,6 +21,7 @@
   --bnz-navy: #002f6b;
   --bnz-blue: #005eb8;
   --bnz-pale-blue: #eaf2f8;
+  --bnz-pale-pink: #fdf6f7;
   --bnz-border: #dbe3ea;
 
   /* fonts */
@@ -305,9 +306,10 @@ main > .section {
 }
 
 main > .section > div {
-  max-width: 1200px;
+  box-sizing: border-box;
+  max-width: 960px;
   margin: auto;
-  padding: 0 24px;
+  padding: 24px;
 }
 
 main > .section:first-of-type {
@@ -316,7 +318,7 @@ main > .section:first-of-type {
 
 @media (width >= 900px) {
   main > .section > div {
-    padding: 0 32px;
+    padding: 0;
   }
 }
 
@@ -324,6 +326,27 @@ main > .section:first-of-type {
 main .section.light,
 main .section.highlight {
   background-color: var(--light-color);
+  margin: 0;
+  padding: 40px 0;
+}
+
+/* reusable section background variants */
+main > .section.pink,
+main > .section.pale-pink {
+  background: var(--bnz-pale-pink);
+  margin: 0;
+  padding: 40px 0;
+}
+
+main > .section.navy {
+  background: var(--bnz-navy);
+  color: white;
+  margin: 0;
+  padding: 40px 0;
+}
+
+main > .section.pale-blue {
+  background: var(--bnz-pale-blue);
   margin: 0;
   padding: 40px 0;
 }
