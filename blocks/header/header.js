@@ -141,7 +141,7 @@ export default async function decorate(block) {
             <span>Search</span>
           </a>
           <a class="nav-tool nav-register" href="/register"><span class="nav-symbol nav-user" aria-hidden="true"></span><span>Register</span></a>
-          <a class="nav-tool nav-login" href="/ib">Log in</a>`;
+          <a class="nav-tool nav-login" href="/login-choices">Log in</a>`;
         element.replaceWith(tools);
         nav.append(tools);
       });
@@ -157,6 +157,12 @@ export default async function decorate(block) {
 
   const navSections = nav.querySelector('.nav-sections');
   if (navSections) {
+    const secondaryLabels = {
+      'Products & Services': 'Ngā hautaonga me ngā ratonga',
+      'Calculators & rates': 'Ngā tātaitai me ngā pāpātanga',
+      'Guides & articles': 'Ngā tuhinga me ngā aratohu',
+    };
+
     navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {
       const subList = navSection.querySelector(':scope > ul');
       if (!subList) return;
@@ -164,9 +170,19 @@ export default async function decorate(block) {
       const button = document.createElement('button');
       button.type = 'button';
       button.setAttribute('aria-expanded', false);
+      const labelText = navSection.querySelector(':scope > p')?.textContent.trim()
+        || navSection.firstChild?.textContent?.trim()
+        || '';
       [...navSection.childNodes].forEach((node) => {
         if (node !== subList) button.append(node);
       });
+      const secondaryText = secondaryLabels[labelText];
+      if (secondaryText) {
+        const secondary = document.createElement('span');
+        secondary.className = 'nav-secondary-label';
+        secondary.textContent = secondaryText;
+        button.append(secondary);
+      }
       navSection.prepend(button);
       button.addEventListener('click', () => {
         const expanded = button.getAttribute('aria-expanded') === 'true';
@@ -176,6 +192,14 @@ export default async function decorate(block) {
         }
         button.setAttribute('aria-expanded', !expanded);
       });
+
+      const label = navSection.querySelector('a');
+      if (label) {
+        const secondaryLabel = document.createElement('div');
+        secondaryLabel.className = 'nav-secondary-label';
+        secondaryLabel.textContent = secondaryLabels[label.textContent.trim()] || '';
+        navSection.append(secondaryLabel);
+      }
     });
   }
 

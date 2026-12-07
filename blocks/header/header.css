@@ -251,10 +251,30 @@ header nav .nav-sections ul > li {
 
 header nav .nav-sections .nav-drop > button {
   all: unset;
-  display: inline-block;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  height: 80px;
+  box-sizing: border-box;
   position: relative;
-  padding-right: 0;
   cursor: pointer;
+}
+
+header nav .nav-sections .nav-drop > button p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+header nav .nav-sections .nav-drop > button .nav-secondary-label {
+  display: block;
+  margin-top: 2px;
+  color: #b9c4d0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 16px;
 }
 
 header nav .nav-sections .nav-drop > button::after {
