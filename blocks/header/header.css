@@ -198,6 +198,31 @@ header nav .nav-brand img {
   header nav .nav-brand img {
     object-fit: contain;
   }
+
+  header nav .nav-tools {
+    grid-area: tools;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  header nav .nav-tools .nav-register,
+  header nav .nav-tools .nav-search span:last-child {
+    display: none;
+  }
+
+  header nav .nav-tools .nav-login {
+    min-width: 58px;
+    min-height: 34px;
+    border: 1px solid white;
+    border-radius: 999px;
+    font-size: 13px;
+  }
+
+  header nav .nav-tools .nav-search {
+    display: flex;
+  }
 }
 
 /* sections */
@@ -313,6 +338,47 @@ header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
 /* tools */
 header nav .nav-tools {
   grid-area: tools;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 22px;
+}
+
+header nav .nav-tools .nav-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-decoration: none;
+}
+
+header nav .nav-tools .nav-search {
+  gap: 8px;
+}
+
+header nav .nav-tools .nav-search .icon-search {
+  display: block;
+  width: 22px;
+  height: 22px;
+  background: currentcolor;
+  mask: url('/icons/search.svg') center / contain no-repeat;
+}
+
+header nav .nav-tools .nav-register {
+  padding: 0 4px;
+}
+
+header nav .nav-tools .nav-login {
+  min-width: 82px;
+  border: 2px solid white;
+  border-radius: 999px;
+}
+
+header nav .nav-tools .nav-login:hover,
+header nav .nav-tools .nav-login:focus-visible {
+  background: white;
+  color: #001126;
 }
 
 @media (width >= 900px) {
@@ -329,7 +395,7 @@ header nav .nav-tools {
     display: grid;
     grid-template:
       'audience audience audience' 53px
-      'brand sections tools' 80px / 62px minmax(0, 1fr) 64px;
+      'brand sections tools' 80px / 62px minmax(0, 1fr) 280px;
     max-width: 1360px;
     height: 133px;
     padding: 0;
@@ -361,6 +427,9 @@ header nav .nav-tools {
   }
 
   header nav .nav-audience .default-content-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     max-width: none;
     width: calc(100% - 80px);
     margin: 0 auto;
@@ -428,10 +497,57 @@ header nav .nav-tools {
     display: flex;
     align-items: center;
     justify-content: flex-end;
+    gap: 22px;
   }
 
-  header nav .nav-tools .icon-search {
-    width: 28px;
-    height: 28px;
+  header nav .nav-tools .nav-tool {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+  }
+
+  header nav .nav-tools .nav-search {
+    gap: 8px;
+  }
+
+  header nav .nav-tools .nav-search .icon-search {
+    display: block;
+    width: 22px;
+    height: 22px;
+    background: currentcolor;
+    mask: url('/icons/search.svg') center / contain no-repeat;
+  }
+
+  header nav .nav-tools .nav-register {
+    padding: 0 4px;
+  }
+
+  header nav .nav-tools .nav-login {
+    min-width: 82px;
+    border: 2px solid white;
+    border-radius: 999px;
+  }
+
+  header nav .nav-tools .nav-login:hover,
+  header nav .nav-tools .nav-login:focus-visible {
+    background: white;
+    color: #001126;
+  }
+
+  header nav .nav-audience .nav-utility {
+    gap: 24px;
+    margin-left: auto;
+  }
+
+  /* stylelint-disable-next-line no-descending-specificity */
+  header nav .nav-audience .nav-utility a {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    padding: 0 2px;
+    font-size: 14px;
+    font-weight: 400;
   }
 }

@@ -110,6 +110,14 @@ export default async function decorate(block) {
       const personal = document.createElement('li');
       personal.innerHTML = '<a href="/" aria-current="page">Personal</a>';
       audienceList.prepend(personal);
+
+      const wrapper = navChildren[0].querySelector('.default-content-wrapper');
+      if (wrapper) {
+        const utility = document.createElement('ul');
+        utility.className = 'nav-utility';
+        utility.innerHTML = '<li><a href="/locations">Find a branch or ATM</a></li><li><a href="/help">Help</a></li>';
+        wrapper.append(utility);
+      }
     }
   }
   if (navChildren[1]) {
@@ -127,7 +135,14 @@ export default async function decorate(block) {
         if (!element.querySelector('.icon-search')) return;
         const tools = document.createElement('div');
         tools.className = 'nav-tools';
-        tools.append(element);
+        tools.innerHTML = `
+          <a class="nav-tool nav-search" href="/search" aria-label="Search BNZ">
+            <span class="icon icon-search"></span>
+            <span>Search</span>
+          </a>
+          <a class="nav-tool nav-register" href="/register">Register</a>
+          <a class="nav-tool nav-login" href="/ib">Log in</a>`;
+        element.replaceWith(tools);
         nav.append(tools);
       });
     }
@@ -146,7 +161,6 @@ export default async function decorate(block) {
       const subList = navSection.querySelector(':scope > ul');
       if (!subList) return;
       navSection.classList.add('nav-drop');
-      // wrap the dropdown label in a button so it is announced as expandable
       const button = document.createElement('button');
       button.type = 'button';
       button.setAttribute('aria-expanded', false);
@@ -165,7 +179,6 @@ export default async function decorate(block) {
     });
   }
 
-  // hamburger for mobile
   const hamburger = document.createElement('div');
   hamburger.classList.add('nav-hamburger');
   hamburger.innerHTML = `<button type="button" aria-controls="nav" aria-label="Open navigation">
@@ -174,7 +187,6 @@ export default async function decorate(block) {
   hamburger.addEventListener('click', () => toggleMenu(nav, navSections));
   nav.prepend(hamburger);
   nav.setAttribute('aria-expanded', 'false');
-  // prevent mobile nav behavior on window resize
   toggleMenu(nav, navSections, isDesktop.matches);
   isDesktop.addEventListener('change', () => toggleMenu(nav, navSections, isDesktop.matches));
 
