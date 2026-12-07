@@ -1,5 +1,5 @@
 .card-grid-container .card-grid-wrapper {
-  max-width: 960px;
+  max-width: 1760px;
 }
 
 .card-grid-container .card-grid-wrapper > div {
@@ -20,9 +20,9 @@
 .card-grid > ul > li {
   position: relative;
   display: grid;
-  grid-template-columns: 100px minmax(0, 1fr);
+  grid-template-columns: 190px minmax(0, 1fr);
   align-items: center;
-  gap: 24px;
+  gap: 44px;
   min-width: 0;
   overflow: visible;
   border: 0;
@@ -45,12 +45,12 @@
 .card-grid .card-grid-image picture,
 .card-grid .card-grid-image img {
   display: block;
-  width: 100px;
+  width: 190px;
 }
 
 .card-grid .card-grid-image img {
-  width: 100px;
-  height: 100px;
+  width: 190px;
+  height: 190px;
   aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
@@ -70,17 +70,17 @@
 
 .card-grid .card-grid-content h2 {
   font-family: var(--heading-font-family);
-  font-size: 32px;
-  font-weight: 600;
-  line-height: 1.15;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
 }
 
 .card-grid .card-grid-content h3 {
   margin-top: 8px;
   font-family: var(--body-font-family);
-  font-size: 16px;
+  font-size: 13px;
   font-weight: 400;
-  line-height: 24px;
+  line-height: 20px;
 }
 
 .card-grid .card-grid-link {
@@ -90,6 +90,39 @@
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+@media (width < 1400px) {
+  .card-grid-container .card-grid-wrapper {
+    max-width: 1200px;
+  }
+
+  .card-grid > ul > li {
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .card-grid .card-grid-image,
+  .card-grid .card-grid-image picture,
+  .card-grid .card-grid-image img {
+    width: 130px;
+  }
+
+  .card-grid .card-grid-image img {
+    width: 130px;
+    height: 130px;
+  }
+
+  .card-grid .card-grid-content h2 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .card-grid .card-grid-content h3 {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 20px;
+  }
 }
 
 @media (width < 900px) {
