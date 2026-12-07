@@ -54,6 +54,21 @@ footer .footer .default-content-wrapper > ul li {
   line-height: 20px;
 }
 
+footer .footer .default-content-wrapper > ul li a:any-link {
+  color: #adb4bc;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+footer .footer .default-content-wrapper > ul li a:hover,
+footer .footer .default-content-wrapper > ul li a:focus-visible {
+  color: white;
+  text-decoration-thickness: 2px;
+}
+
 footer .footer .default-content-wrapper > h2:nth-of-type(1) {
   grid-column: 1 / 4;
   grid-row: 2;
