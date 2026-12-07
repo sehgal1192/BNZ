@@ -1,5 +1,29 @@
 /* stylelint-disable max-line-length */
 @font-face {
+  font-family: serranoweb;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/SerranoWeb-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: serranoweb;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/SerranoWeb-Semibold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: serranoweb;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/SerranoWeb-Bold.woff2') format('woff2');
+}
+
+@font-face {
   font-family: roboto-condensed;
   font-style: normal;
   font-weight: 700;

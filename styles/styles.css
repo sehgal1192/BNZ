@@ -25,8 +25,8 @@
   --bnz-border: #dbe3ea;
 
   /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
+  --body-font-family: serranoweb, serranoweb-fallback, sans-serif;
+  --heading-font-family: serranoweb, serranoweb-fallback, sans-serif;
 
   /* body sizes */
   --body-font-size-m: 22px;
@@ -47,13 +47,7 @@
 
 /* fallback fonts */
 @font-face {
-  font-family: roboto-condensed-fallback;
-  size-adjust: 88.82%;
-  src: local('Arial');
-}
-
-@font-face {
-  font-family: roboto-fallback;
+  font-family: SerranoWeb-fallback;
   size-adjust: 99.529%;
   src: local('Arial');
 }

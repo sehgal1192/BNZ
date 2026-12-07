@@ -366,6 +366,7 @@ header nav .nav-tools .nav-search .icon-search {
 }
 
 header nav .nav-tools .nav-register {
+  gap: 7px;
   padding: 0 4px;
 }
 
@@ -379,6 +380,26 @@ header nav .nav-tools .nav-login:hover,
 header nav .nav-tools .nav-login:focus-visible {
   background: white;
   color: #001126;
+}
+
+header nav .nav-symbol {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  background: currentcolor;
+}
+
+header nav .nav-location {
+  mask: url('/icons/location.svg') center / contain no-repeat;
+}
+
+header nav .nav-help {
+  mask: url('/icons/help.svg') center / contain no-repeat;
+}
+
+header nav .nav-user {
+  mask: url('/icons/user.svg') center / contain no-repeat;
 }
 
 @media (width >= 900px) {
@@ -521,6 +542,7 @@ header nav .nav-tools .nav-login:focus-visible {
   }
 
   header nav .nav-tools .nav-register {
+    gap: 7px;
     padding: 0 4px;
   }
 
@@ -546,6 +568,7 @@ header nav .nav-tools .nav-login:focus-visible {
     min-height: 40px;
     display: flex;
     align-items: center;
+    gap: 7px;
     padding: 0 2px;
     font-size: 14px;
     font-weight: 400;

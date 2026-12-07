@@ -115,7 +115,7 @@ export default async function decorate(block) {
       if (wrapper) {
         const utility = document.createElement('ul');
         utility.className = 'nav-utility';
-        utility.innerHTML = '<li><a href="/locations">Find a branch or ATM</a></li><li><a href="/help">Help</a></li>';
+        utility.innerHTML = '<li><a href="/locations"><span class="nav-symbol nav-location" aria-hidden="true"></span><span>Find a branch or ATM</span></a></li><li><a href="/help"><span class="nav-symbol nav-help" aria-hidden="true"></span><span>Help</span></a></li>';
         wrapper.append(utility);
       }
     }
@@ -140,7 +140,7 @@ export default async function decorate(block) {
             <span class="icon icon-search"></span>
             <span>Search</span>
           </a>
-          <a class="nav-tool nav-register" href="/register">Register</a>
+          <a class="nav-tool nav-register" href="/register"><span class="nav-symbol nav-user" aria-hidden="true"></span><span>Register</span></a>
           <a class="nav-tool nav-login" href="/ib">Log in</a>`;
         element.replaceWith(tools);
         nav.append(tools);
