@@ -69,15 +69,18 @@
 }
 
 .card-grid .card-grid-content h2 {
+  font-family: var(--heading-font-family);
   font-size: 32px;
+  font-weight: 600;
   line-height: 1.15;
 }
 
 .card-grid .card-grid-content h3 {
   margin-top: 8px;
-  font-size: 18px;
+  font-family: var(--body-font-family);
+  font-size: 16px;
   font-weight: 400;
-  line-height: 1.4;
+  line-height: 24px;
 }
 
 .card-grid .card-grid-link {
