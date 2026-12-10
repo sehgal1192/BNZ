@@ -166,40 +166,31 @@ export default async function decorate(block) {
     navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {
       const subList = navSection.querySelector(':scope > ul');
       if (!subList) return;
-      navSection.classList.add('nav-drop');
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.setAttribute('aria-expanded', false);
+
+      navSection.classList.remove('nav-drop');
+      navSection.classList.add('nav-disabled');
+
       const labelText = navSection.querySelector(':scope > p')?.textContent.trim()
         || navSection.firstChild?.textContent?.trim()
         || '';
+      const label = document.createElement('div');
+      label.className = 'nav-disabled-label';
+
       [...navSection.childNodes].forEach((node) => {
-        if (node !== subList) button.append(node);
+        if (node !== subList) label.append(node);
       });
+
       const secondaryText = secondaryLabels[labelText];
       if (secondaryText) {
         const secondary = document.createElement('span');
         secondary.className = 'nav-secondary-label';
         secondary.textContent = secondaryText;
-        button.append(secondary);
+        label.append(secondary);
       }
-      navSection.prepend(button);
-      button.addEventListener('click', () => {
-        const expanded = button.getAttribute('aria-expanded') === 'true';
-        if (isDesktop.matches) {
-          button.focus();
-          toggleAllNavSections(navSections);
-        }
-        button.setAttribute('aria-expanded', !expanded);
-      });
 
-      const label = navSection.querySelector('a');
-      if (label) {
-        const secondaryLabel = document.createElement('div');
-        secondaryLabel.className = 'nav-secondary-label';
-        secondaryLabel.textContent = secondaryLabels[label.textContent.trim()] || '';
-        navSection.append(secondaryLabel);
-      }
+      navSection.textContent = '';
+      navSection.append(label);
+      subList.remove();
     });
   }
 
